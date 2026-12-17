@@ -1,5 +1,6 @@
 # android_battery_monitor
 ![test](https://github.com/V23C1017/Task2/actions/workflows/ci.yml/badge.svg)
+
 USB 接続した Android 端末（ADB）または iPhone（libimobiledevice）のバッテリー残量、温度、充電状態、および高温警告を取得し、ROS 2 トピックとして配信するパッケージです。
 
 ## 必要なソフトウェア
