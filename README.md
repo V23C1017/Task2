@@ -35,7 +35,8 @@ iPhone (iOS) を使用する場合:
 ```bash
 $ sudo apt update
 $ sudo apt install -y libimobiledevice-utils
-$ sudo usbmuxd$ ideviceinfo -q com.apple.mobile.battery
+$ sudo usbmuxd
+$ ideviceinfo -q com.apple.mobile.battery
 ```
 
 ## 使用方法
@@ -78,6 +79,7 @@ $ ros2 topic echo /android_battery/overheat_warning
 adb shell dumpsys battery または ideviceinfo -q com.apple.mobile.battery の出力を定期的に読み取り、以下のトピックを配信します。
 
 | トピック名 | メッセージ型 | 内容 |
+| --- | --- | --- |
 | `/android_battery/level` | `std_msgs/msg/Int32` | バッテリー残量 (%) |
 | `/android_battery/temperature_c` | `std_msgs/msg/Float32` | バッテリー温度 (℃)。iPhone で取得不可時は `-1.0` |
 | `/android_battery/status` | `std_msgs/msg/String` | 充電状態 (`charging`, `discharging`, `full`, `not_charging`, `unknown`) |
