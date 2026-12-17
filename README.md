@@ -14,7 +14,7 @@ USB 接続した Android 端末（ADB）または iPhone（libimobiledevice）�
 
 ```bash
 $ cd ~/ros2_ws/src
-$ git clone [https://github.com/V23C1017/Task2.git](https://github.com/V23C1017/Task2.git)
+$ git clone https://github.com/V23C1017/Task2.git
 $ cd ~/ros2_ws
 $ colcon build --packages-select android_battery_monitor$ source install/setup.bash
 ```
@@ -31,12 +31,13 @@ $ sudo apt install -y adb$ adb devices
 iPhone (iOS) を使用する場合:
 
 ```bash
-$sudo apt update$ sudo apt install -y libimobiledevice-utils
-$sudo usbmuxd$ ideviceinfo -q com.apple.mobile.battery
+$ sudo apt update$ sudo apt install -y libimobiledevice-utils
+$ sudo usbmuxd$ ideviceinfo -q com.apple.mobile.battery
 ```
 
-##使用方法
-###ノードの起動
+## 使用方法
+
+### ノードの起動
 
 デフォルト設定（device_type:=auto で Android → iPhone の順に自動判別）で起動します。
 
@@ -59,7 +60,7 @@ $ ros2 run android_battery_monitor battery_node --ros-args -p device_type:=ios -
 
 ・device_serial（文字列、デフォルト: ""）: 複数端末を接続している場合に、対象端末のシリアル番号（Android）または UDID（iPhone）を指定します。
 
-###トピックの確認
+### トピックの確認
 
 別ターミナルで以下のコマンドを実行し、配信されているデータを確認します。
 
@@ -67,7 +68,7 @@ $ ros2 run android_battery_monitor battery_node --ros-args -p device_type:=ios -
 $ ros2 topic echo /android_battery/level$ ros2 topic echo /android_battery/temperature_c
 $ ros2 topic echo /android_battery/status$ ros2 topic echo /android_battery/overheat_warning
 ```
-##ノードとトピック
+## ノードとトピック
 
 adb shell dumpsys battery または ideviceinfo -q com.apple.mobile.battery の出力を定期的に読み取り、以下のトピックを配信します。
 
@@ -77,13 +78,14 @@ adb shell dumpsys battery または ideviceinfo -q com.apple.mobile.battery の�
 /android_battery/status,std_msgs/msg/String,"充電状態 (charging, discharging, full, not_charging, unknown)"
 /android_battery/overheat_warning,std_msgs/msg/Bool,温度がしきい値以上なら true
 
-##テスト
+## テスト
 
 ```bash
 $ cd ~/ros2_ws
-$colcon test --packages-select android_battery_monitor$ colcon test-result --verbose
+$ colcon test --packages-select android_battery_monitor
+$ colcon test-result --verbose
 ```
 
-##ライセンス
+## ライセンス
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
-- © 2026 YUKIFUMI ITOHIYA
+- © 2026 YUKIFUMIITOHIYA
