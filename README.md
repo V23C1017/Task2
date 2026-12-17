@@ -16,7 +16,8 @@ USB 接続した Android 端末（ADB）または iPhone（libimobiledevice）�
 $ cd ~/ros2_ws/src
 $ git clone https://github.com/V23C1017/Task2.git
 $ cd ~/ros2_ws
-$ colcon build --packages-select android_battery_monitor$ source install/setup.bash
+$ colcon build --packages-select android_battery_monitor
+$ source install/setup.bash
 ```
 
 ### 2. 外部ツールのインストール
@@ -25,13 +26,15 @@ Android 端末を使用する場合:
 
 ```bash
 $ sudo apt update
-$ sudo apt install -y adb$ adb devices
+$ sudo apt install -y adb
+$ adb devices
 ```
 
 iPhone (iOS) を使用する場合:
 
 ```bash
-$ sudo apt update$ sudo apt install -y libimobiledevice-utils
+$ sudo apt update
+$ sudo apt install -y libimobiledevice-utils
 $ sudo usbmuxd$ ideviceinfo -q com.apple.mobile.battery
 ```
 
@@ -65,18 +68,20 @@ $ ros2 run android_battery_monitor battery_node --ros-args -p device_type:=ios -
 別ターミナルで以下のコマンドを実行し、配信されているデータを確認します。
 
 ```bash
-$ ros2 topic echo /android_battery/level$ ros2 topic echo /android_battery/temperature_c
-$ ros2 topic echo /android_battery/status$ ros2 topic echo /android_battery/overheat_warning
+$ ros2 topic echo /android_battery/level
+$ ros2 topic echo /android_battery/temperature_c
+$ ros2 topic echo /android_battery/status
+$ ros2 topic echo /android_battery/overheat_warning
 ```
 ## ノードとトピック
 
 adb shell dumpsys battery または ideviceinfo -q com.apple.mobile.battery の出力を定期的に読み取り、以下のトピックを配信します。
 
-トピック名,メッセージ型,内容
-/android_battery/level,std_msgs/msg/Int32,バッテリー残量 (%)
-/android_battery/temperature_c,std_msgs/msg/Float32,バッテリー温度 (℃)。iPhone で取得不可時は -1.0
-/android_battery/status,std_msgs/msg/String,"充電状態 (charging, discharging, full, not_charging, unknown)"
-/android_battery/overheat_warning,std_msgs/msg/Bool,温度がしきい値以上なら true
+| トピック名 | メッセージ型 | 内容 |
+| `/android_battery/level` | `std_msgs/msg/Int32` | バッテリー残量 (%) |
+| `/android_battery/temperature_c` | `std_msgs/msg/Float32` | バッテリー温度 (℃)。iPhone で取得不可時は `-1.0` |
+| `/android_battery/status` | `std_msgs/msg/String` | 充電状態 (`charging`, `discharging`, `full`, `not_charging`, `unknown`) |
+| `/android_battery/overheat_warning` | `std_msgs/msg/Bool` | 温度がしきい値以上なら `true` |
 
 ## テスト
 
