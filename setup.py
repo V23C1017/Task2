@@ -1,4 +1,3 @@
-cat << 'EOF' > ~/ros2_ws/src/Task2/setup.py
 from setuptools import find_packages, setup
 
 package_name = 'android_battery_monitor'
@@ -25,4 +24,3 @@ setup(
         ],
     },
 )
-EOF

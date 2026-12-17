@@ -1,4 +1,3 @@
-cat << 'EOF' > ~/ros2_ws/src/Task2/android_battery_monitor/battery_node.py
 # SPDX-FileCopyrightText: 2026 YUKIFUMIITOHIYA
 # SPDX-License-Identifier: BSD-3-Clause
 
@@ -14,7 +13,8 @@ from std_msgs.msg import Bool, Float32, Int32, String
 
 
 def parse_dumpsys_battery(output: str) -> Optional[Dict[str, object]]:
-    """Parse `adb shell dumpsys battery` output into a dictionary.
+    """
+    Parse `adb shell dumpsys battery` output into a dictionary.
 
     Returns None if required fields cannot be parsed.
     """
@@ -140,4 +140,3 @@ def main(args=None):
 
 if __name__ == '__main__':
     main()
-EOF
