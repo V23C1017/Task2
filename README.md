@@ -56,6 +56,7 @@ $ ros2 run android_battery_monitor battery_node --ros-args -p device_type:=ios -
 ```
 
 各引数の説明:
+
 ・device_type（文字列、デフォルト: "auto"）: 取得対象の端末種別を指定します（auto / android / ios）。
 
 ・publish_rate_sec（浮動小数点数、デフォルト: 2.0）: トピックを配信する間隔を秒単位で指定します。
