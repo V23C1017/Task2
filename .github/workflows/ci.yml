@@ -20,14 +20,14 @@ jobs:
       - name: Install dependencies
         run: |
           apt-get update
-          . /opt/ros/jazzy/setup.bash
+          . /opt/ros/jazzy/setup.sh
           rosdep update
           cd ros2_ws
           rosdep install --from-paths src --ignore-src -r -y
 
       - name: Build and test
         run: |
-          . /opt/ros/jazzy/setup.bash
+          . /opt/ros/jazzy/setup.sh
           cd ros2_ws
           colcon build --symlink-install
           colcon test
