@@ -24,11 +24,16 @@ $ source install/setup.bash
 ### 2. 外部ツールのインストールと端末接続手順
 
 #### 【WSL2 (Windows) 環境のみ最初に実施】PowerShell で USB を WSL2 に渡す
+
 ネイティブの Ubuntu を使用している場合は、この手順をスキップして「Android 端末を使用する場合」または「iPhone (iOS) を使用する場合」から始めてください。
 
 Windows 側に USB 接続されたスマートフォンを WSL2（Ubuntu）から認識させるには、事前に `usbipd-win` でデバイスを WSL2 にアタッチする必要があります。
 
 1. Windows のスタートメニューから **PowerShell を「管理者として実行」** し、`usbipd-win` をインストールします（導入済みの場合はスキップ）。
+
+```powershell
+> winget install --interactive --exact dorssel.usbipd-win
+```
 
 2. インストール後は一度 PowerShell を閉じて再度「管理者として実行」し、接続されている USB デバイス一覧からスマートフォンの `BUSID`（例: `2-6`）を確認します。
 
@@ -37,11 +42,12 @@ Windows 側に USB 接続されたスマートフォンを WSL2（Ubuntu）か�
 ```
 
 3. 確認した BUSID を WSL2 にバインド（共有）し、アタッチ（接続）します。
+
 ※ `<BUSID>` は記号ごと消して、実際の番号（例: `2-6`）に置き換えてください（< や > を含めて実行すると PowerShell でエラーになります）。
 
 ```powershell
-> usbipd bind --busid 2-6
-> usbipd attach --wsl --busid 2-6
+> usbipd bind --busid <BUSID>
+> usbipd attach --wsl --busid <BUSID>
 ```
 
 ※ 再度 `usbipd list` を実行し、該当デバイスの `STATE` が `Attached` になっていれば成功です。
@@ -80,33 +86,6 @@ $ ideviceinfo -q com.apple.mobile.battery
 ※ `ERROR: No device found!` と表示される場合は、`sudo killall usbmuxd && sudo usbmuxd -f -v` でログを確認しながら起動し、別ターミナルから `ideviceinfo -q com.apple.mobile.battery` を再実行してください。
 
 ※ iPhone の場合、標準の `ideviceinfo` ではバッテリー温度が取得できないため、`temperature_c` には `-1.0`、`overheat_warning` には `false` を配信します。
-
-#### WSL2 (Windows) 環境を使用する場合の補足（PowerShell 操作）
-
-Windows 側の USB デバイスを WSL2 に渡すには、Windows の管理者 PowerShell で `usbipd-win` を使用します。
-
-Windows のスタートメニューから **PowerShell を「管理者として実行」** し、`usbipd-win` をインストールします（導入済みの場合はスキップ）。
-
-```powershell
-> winget install --interactive --exact dorssel.usbipd-win
-```
-
-1. インストール後は一度 PowerShell を閉じて再度「管理者として実行」し、接続されている USB デバイス一覧からスマートフォンの `BUSID`（例: 2-6）を確認します。
-
-```powershell
-> usbipd list
-```
-
-2. 確認した BUSID を WSL2 にバインド（共有）し、アタッチ（接続）します。
-
-※ <BUSID> は記号ごと消して、実際の番号（例: 2-6）に置き換えてください
-
-```powershell
-> usbipd bind --busid <BUSID>
-> usbipd attach --wsl --busid <BUSID>
-```
-
-※ Android の USB 接続モード（ファイル転送など）を切り替えた直後やケーブルを抜き差しした後は、`VID:PID` や `STATE` が変わって WSL2 から外れることがあります。その場合は再度 `usbipd list` で `BUSID` を確認し、`usbipd bind / usbipd attach` を実行してください。
 
 ## 使用方法
 
