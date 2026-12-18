@@ -39,7 +39,7 @@ $ sudo apt install -y adb
 $ adb devices
 ```
 
-####iPhone (iOS) を使用する場合
+#### iPhone (iOS) を使用する場合
 
 1. USB 接続し、iPhone の画面ロックを解除して「このコンピュータを信頼」をタップします。
 
@@ -52,7 +52,7 @@ $ sudo usbmuxd
 $ ideviceinfo -q com.apple.mobile.battery
 ```
 
-####WSL2 (Windows) 環境を使用する場合の補足（PowerShell 操作）
+#### WSL2 (Windows) 環境を使用する場合の補足（PowerShell 操作）
 
 Windows 側の USB デバイスを WSL2 に渡すには、Windows の管理者 PowerShell で `usbipd-win` を使用します。
 
