@@ -23,7 +23,15 @@ $ source install/setup.bash
 
 ### 2. 外部ツールのインストール
 
-Android 端末を使用する場合:
+#### Android 端末を使用する場合
+
+1. 端末の「設定」→「デバイス情報」→「ビルド番号」を7回タップして「開発者向けオプション」を有効にします。
+
+2. 「設定」→「システム」→「開発者向けオプション」→「USB デバッグ」をオンにします。
+
+3. USB 接続し、端末画面に「USB デバッグを許可しますか？」と表示されたら「許可」をタップします（必要に応じて USB 接続モードを「ファイル転送」に切り替えます）。
+
+4. Ubuntu 側で `adb` をインストールし、認識を確認します。
 
 ```bash
 $ sudo apt update
@@ -31,7 +39,11 @@ $ sudo apt install -y adb
 $ adb devices
 ```
 
-iPhone (iOS) を使用する場合:
+####iPhone (iOS) を使用する場合:
+
+1. USB 接続し、iPhone の画面ロックを解除して「このコンピュータを信頼」をタップします。
+
+2. Ubuntu 側で `libimobiledevice-utils` をインストールし、`usbmuxd` を起動して認識を確認します。
 
 ```bash
 $ sudo apt update
