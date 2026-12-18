@@ -39,7 +39,7 @@ $ sudo apt install -y adb
 $ adb devices
 ```
 
-####iPhone (iOS) を使用する場合:
+####iPhone (iOS) を使用する場合
 
 1. USB 接続し、iPhone の画面ロックを解除して「このコンピュータを信頼」をタップします。
 
@@ -51,6 +51,33 @@ $ sudo apt install -y libimobiledevice-utils
 $ sudo usbmuxd
 $ ideviceinfo -q com.apple.mobile.battery
 ```
+
+####WSL2 (Windows) 環境を使用する場合の補足（PowerShell 操作）
+
+Windows 側の USB デバイスを WSL2 に渡すには、Windows の管理者 PowerShell で `usbipd-win` を使用します。
+
+Windows のスタートメニューから **PowerShell を「管理者として実行」** し、`usbipd-win` をインストールします（導入済みの場合はスキップ）。
+
+```powershell
+> winget install --interactive --exact dorssel.usbipd-win
+```
+
+1. インストール後は一度 PowerShell を閉じて再度「管理者として実行」し、接続されている USB デバイス一覧からスマートフォンの `BUSID`（例: 2-6）を確認します。
+
+```powershell
+> usbipd list
+```
+
+2. 確認した BUSID を WSL2 にバインド（共有）し、アタッチ（接続）します。
+
+※ <BUSID> は記号ごと消して、実際の番号（例: 2-6）に置き換えてください
+
+```powershell
+> usbipd bind --busid <BUSID>
+> usbipd attach --wsl --busid <BUSID>
+```
+
+※ Android の USB 接続モード（ファイル転送など）を切り替えた直後やケーブルを抜き差しした後は、`VID:PID` や `STATE` が変わって WSL2 から外れることがあります。その場合は再度 `usbipd list` で `BUSID` を確認し、`usbipd bind / usbipd attach` を実行してください。
 
 ## 使用方法
 
